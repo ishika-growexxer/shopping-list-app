@@ -1,0 +1,68 @@
+<!-- src/app/components/shopping-list/shopping-list.component.html -->
+<div class="list-container">
+    <div class="list-header">
+      <h2>Shopping List</h2>
+      <div *ngIf="items$ | async as items" class="stats">
+        <span class="stat">Total: {{ getStats(items).total }}</span>
+        <span class="stat">Active: {{ getStats(items).active }}</span>
+        <span class="stat">Purchased: {{ getStats(items).purchased }}</span>
+        <span class="stat" *ngIf="getStats(items).cleared > 0">Cleared: {{ getStats(items).cleared }}</span>
+      </div>
+    </div>
+  
+    <div class="filter-buttons">
+      <button 
+        [class.active]="filterStatus === 'all'"
+        (click)="filterStatus = 'all'"
+      >
+        All
+      </button>
+      <button 
+        [class.active]="filterStatus === 'active'"
+        (click)="filterStatus = 'active'"
+      >
+        Active
+      </button>
+      <button 
+        [class.active]="filterStatus === 'purchased'"
+        (click)="filterStatus = 'purchased'"
+      >
+        Purchased
+      </button>
+      <button 
+        [class.active]="filterStatus === 'cleared'"
+        (click)="filterStatus = 'cleared'"
+      >
+        Cleared
+      </button>
+    </div>
+  
+    <div class="items-list" *ngIf="items$ | async as items">
+      <div *ngIf="filterItems(items).length === 0" class="empty-state">
+        <p>{{ filterStatus === 'all' ? 'Your shopping list is empty!' : 'No items in this category' }}</p>
+      </div>
+  
+      <app-shopping-item
+        *ngFor="let item of filterItems(items)"
+        [item]="item"
+        (toggle)="toggleItem($event)"
+        (delete)="deleteItem($event)"
+      ></app-shopping-item>
+  
+      <button 
+        *ngIf="getStats(items).purchased > 0"
+        class="clear-btn"
+        (click)="clearPurchased()"
+      >
+        Archive Purchased Items
+      </button>
+  
+      <button 
+        *ngIf="getStats(items).cleared > 0 && filterStatus === 'cleared'"
+        class="delete-all-btn"
+        (click)="deleteClearedItems()"
+      >
+        Permanently Delete Cleared Items
+      </button>
+    </div>
+  </div>

@@ -1,0 +1,24 @@
+<!-- src/app/components/shopping-item/shopping-item.component.html -->
+<div class="item-card" [class.purchased]="item.isPurchased" [class.cleared]="item.isCleared">
+    <button class="purchase-btn" (click)="onToggle()" [title]="item.isPurchased ? 'Mark as not purchased' : 'Mark as purchased'">
+      <span class="cart-icon">{{ item.isPurchased ? '✓' : '🛒' }}</span>
+    </button>
+    
+    <div class="item-details">
+      <div class="item-header">
+        <span class="item-name">{{ item.name }}</span>
+        <span class="item-category" [class.cleared-category]="item.isCleared">{{ item.category }}</span>
+      </div>
+      <div class="item-quantity">Quantity: {{ item.quantity }}</div>
+      <div class="item-date" *ngIf="item.purchasedDate && item.isPurchased">
+        Purchased: {{ item.purchasedDate | date:'short' }}
+      </div>
+      <div class="item-status" *ngIf="item.isCleared">
+        <span class="cleared-badge">Archived</span>
+      </div>
+    </div>
+  
+    <button class="delete-btn" (click)="onDelete()" title="Delete item">
+      🗑️
+    </button>
+  </div>
